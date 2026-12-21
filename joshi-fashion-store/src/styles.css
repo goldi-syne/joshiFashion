@@ -41,9 +41,7 @@ button { cursor: pointer; }
 .pill:hover, .pill.on { border-color: var(--brand); color: var(--brand-dark); background: var(--brand-soft); }
 .pill.dark { background: var(--ink); color: #fff; border: 0; height: 30px; font-size: 12px; font-weight: 700; align-self: flex-start; }
 
-/* announcement + header */
-.announce { background: var(--brand); color: #fff; font-size: 13px; }
-.announce .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+/* header */
 .site-header { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--line-2); box-shadow: 0 2px 10px rgba(17, 24, 39, .04); }
 .head-row { display: flex; align-items: center; gap: 28px; height: 76px; }
 .menu { display: none; }
@@ -299,8 +297,6 @@ legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 13
   .hide-sm { display: none !important; }
   .wrap, .page, .listing, .pdp { padding-left: 16px; padding-right: 16px; }
   body { padding-bottom: 64px; }
-  .announce .wrap { justify-content: center; text-align: center; font-size: 12px; padding-top: 6px; padding-bottom: 6px; }
-  .announce .wrap > span:first-child { display: none; }
   .head-row { flex-wrap: wrap; height: auto; gap: 8px; padding-top: 8px; padding-bottom: 10px; }
   .menu { display: inline-flex; margin-left: -10px; }
   .logo { flex: 1; justify-content: center; }

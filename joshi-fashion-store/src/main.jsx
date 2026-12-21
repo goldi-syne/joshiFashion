@@ -47,14 +47,6 @@ function App() {
 
   return (
     <>
-      <div className="announce">
-        <div className="wrap">
-          <span>Free shipping on all prepaid orders</span>
-          <span>New here? Get <strong>flat ₹100 off</strong> your first order · Code <strong>{welcomeCode}</strong></span>
-          <span className="hide-sm">Also on Amazon · Flipkart · Meesho</span>
-        </div>
-      </div>
-
       <header className="site-header">
         <div className="wrap head-row">
           <button className="icon-btn menu" aria-expanded={open} aria-controls="main-nav" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <Icon.close /> : <Icon.menu />}</button>
