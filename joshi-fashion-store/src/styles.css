@@ -49,15 +49,7 @@ button { cursor: pointer; }
 .menu { display: none; }
 .logo { display: flex; align-items: center; flex: none; }
 .logo:hover { color: inherit; }
-/* signature wordmark logo */
-.brand { --dot: var(--brand); --line: var(--brand); display: inline-flex; flex-direction: column; align-items: center; font-size: 38px; line-height: 1; color: var(--ink); white-space: nowrap; user-select: none; }
-.brand-word { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: -.03em; line-height: .9; }
-.brand-i { position: relative; display: inline-block; }
-.brand-i i { position: absolute; left: 60%; top: .12em; width: .15em; height: .15em; background: var(--dot); border-radius: .025em; transform: translateX(-50%) rotate(45deg); }
-.brand-sub { display: flex; align-items: center; gap: .9em; margin-top: .45em; font: 700 .2em/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .6em; color: #374151; margin-right: -.6em; }
-.brand-sub::before, .brand-sub::after { content: ''; width: 2.6em; height: 1.5px; background: var(--line); }
-.brand.light { --dot: #F6C453; --line: #F9A8C9; color: #fff; }
-.brand.light .brand-sub { color: #E5E7EB; }
+.brand { display: block; width: auto; }
 .foot-logo { margin: 0 0 4px; }
 .main-nav { display: flex; gap: 22px; height: 100%; }
 .main-nav a { display: flex; align-items: center; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; border-bottom: 3px solid transparent; padding-top: 3px; white-space: nowrap; }
@@ -273,7 +265,7 @@ legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 13
   .head-row { flex-wrap: wrap; height: auto; gap: 8px; padding-top: 8px; padding-bottom: 10px; }
   .menu { display: inline-flex; margin-left: -10px; }
   .logo { flex: 1; justify-content: center; }
-  .logo .brand { font-size: 30px; }
+  .logo .brand { height: 40px !important; }
   .tools { gap: 4px; }
   .search { order: 5; flex: 1 0 100%; }
   .main-nav { display: none; order: 6; flex: 1 0 100%; flex-direction: column; height: auto; gap: 0; border-top: 1px solid var(--line-2); }

@@ -37,14 +37,11 @@ export function Price({ p, big }) {
 }
 
 /* ---------- brand logo: "joshi" signature wordmark ---------- */
-// The i is a dotless ı with a pink diamond as its dot. Everything is sized in em,
-// so set font-size (or the size prop) to scale the whole logo.
-export function Logo({ light, compact, size }) {
+// Vector artwork lives in public/brand/ (logo.svg for light backgrounds,
+// logo-white.svg for dark ones). Set height to scale it.
+export function Logo({ light, height = 48 }) {
   return (
-    <span className={'brand' + (light ? ' light' : '') + (compact ? ' compact' : '')} style={size ? { fontSize: size } : undefined} aria-hidden="true">
-      <span className="brand-word">josh<span className="brand-i">ı<i /></span></span>
-      {!compact && <span className="brand-sub">FASHION</span>}
-    </span>
+    <img className="brand" src={light ? '/brand/logo-white.svg' : '/brand/logo.svg'} alt="Joshi Fashion" height={height} style={{ height }} />
   );
 }
 
