@@ -31,10 +31,7 @@ export default function Home() {
     <>
       <div className="hero-wrap">
         <section className="hero-slide" style={{ background: tint }} aria-roledescription="carousel" aria-label="Offers">
-          <div key={'img-' + n} className="hero-media">
-            <img className="media-bg" src={products[n].images[0]} alt="" aria-hidden="true" />
-            <img className="media-img" src={products[n].images[0]} alt={products[n].name} />
-          </div>
+          <img key={'img-' + n} className="hero-img" src={products[n].images[0]} alt="" />
           <div key={'copy-' + i} className="hero-copy">
             <span className="pill dark">Joshi Fashion</span>
             <h1>{title}</h1>
