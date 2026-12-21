@@ -73,9 +73,10 @@ main { min-height: 60vh; }
 .banners img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
 .banners a:hover img { transform: scale(1.04); }
 .banner-main { background: #F8D7E3; }
-.banner-main img { left: 45%; width: 55%; }
-.banner-main > div { position: absolute; left: 40px; top: 0; bottom: 0; width: 46%; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-.banner-main h1 { font-size: clamp(1.8rem, 3.2vw, 2.9rem); line-height: 1.05; letter-spacing: -.03em; }
+.banner-main img { left: 44%; width: 56%; object-position: center top; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+.banner-side img { object-position: center top; }
+.banner-main > div { position: absolute; z-index: 1; left: 36px; top: 0; bottom: 0; width: 44%; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.banner-main h1 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.05; letter-spacing: -.03em; }
 .banner-main p { margin: 0; color: var(--ink-2); font-weight: 500; }
 .banner-main .btn { align-self: flex-start; }
 .banner-side > div { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(255, 255, 255, .95); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; }
@@ -166,13 +167,17 @@ legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 13
 .row .card { scroll-snap-align: start; }
 
 /* home */
-.hero-slide { position: relative; max-width: var(--wrap); margin: 24px auto 0; padding: 0 40px; height: 380px; }
-.hero-slide > img { position: absolute; right: 40px; top: 0; height: 100%; width: 42%; object-fit: cover; object-position: top; border-radius: 0 18px 18px 0; }
-.hero-copy { position: absolute; inset: 0 40px; border-radius: 18px; background: linear-gradient(100deg, #FCE4EC 0 60%, #F8D7E3); padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-.hero-copy > * { max-width: 52%; }
-.hero-copy p { margin: 0; color: var(--ink-2); font-weight: 500; }
-.hero-copy .btn { align-self: flex-start; }
-.dots { position: absolute; left: 88px; bottom: 20px; display: flex; gap: 8px; }
+.hero-wrap { max-width: var(--wrap); margin: 24px auto 0; padding: 0 40px; }
+.hero-slide { position: relative; height: 400px; border-radius: 20px; overflow: hidden; transition: background .6s; }
+/* photo fills the right side and fades softly into the panel colour */
+.hero-img { position: absolute; top: 0; right: 0; width: 60%; height: 100%; object-fit: cover; object-position: center 30%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32%); mask-image: linear-gradient(90deg, transparent 0, #000 32%); animation: heroIn .8s ease; }
+@keyframes heroIn { from { opacity: 0; transform: scale(1.03); } }
+.hero-copy { position: relative; z-index: 1; height: 100%; max-width: 48%; padding: 48px 56px; display: flex; flex-direction: column; justify-content: center; gap: 14px; animation: heroIn .6s ease; }
+.hero-copy h1 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.05; }
+.hero-copy p { margin: 0; color: var(--ink-2); font-weight: 500; font-size: 16px; }
+.hero-copy .btn { align-self: flex-start; margin-top: 6px; }
+.dots { position: absolute; z-index: 2; left: 56px; bottom: 24px; display: flex; gap: 8px; }
 .dots button { width: 10px; height: 10px; border-radius: 5px; border: 0; padding: 0; background: rgba(17, 24, 39, .25); transition: width .3s; }
 .dots button[aria-current='true'] { width: 26px; background: var(--brand); }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -276,8 +281,9 @@ legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 13
   .banners { grid-template-columns: 1fr; height: auto; padding: 12px 16px 0; }
   .banners .banner-side { display: none; }
   .banner-main { height: 230px; }
-  .banner-main > div { left: 18px; width: 58%; gap: 8px; }
-  .banner-main h1 { font-size: 26px; }
+  .banner-main > div { left: 18px; width: 56%; gap: 8px; }
+  .banner-main h1 { font-size: 22px; }
+  .banner-main img { left: 50%; width: 50%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%); mask-image: linear-gradient(90deg, transparent 0, #000 40%); }
   .banner-main p { font-size: 13px; }
   .banner-main .btn { height: 40px; padding: 0 16px; }
   .circles { padding: 16px 16px 0; gap: 6px; }
@@ -327,14 +333,14 @@ legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 13
   .app-nav .badge { top: 6px; right: calc(50% - 22px); }
   .float-wa { display: none; }
 
-  .hero-slide { height: 260px; padding: 0 16px; margin-top: 12px; }
-  .hero-copy { inset: 0 16px; padding: 20px; }
-  .hero-copy > * { max-width: 58%; }
-  .hero-copy h1 { font-size: 24px; }
-  .hero-copy p { font-size: 13px; }
-  .hero-copy .btn.big { height: 42px; padding: 0 18px; font-size: 14px; }
-  .hero-slide > img { right: 16px; width: 40%; }
-  .dots { left: 36px; bottom: 12px; }
+  .hero-wrap { padding: 0 16px; margin-top: 12px; }
+  .hero-slide { height: auto; display: flex; flex-direction: column; }
+  .hero-img { position: relative; width: 100%; height: 230px; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .hero-copy { max-width: none; height: auto; padding: 4px 20px 48px; gap: 10px; }
+  .hero-copy h1 { font-size: 26px; }
+  .hero-copy p { font-size: 14px; }
+  .hero-copy .btn.big { height: 44px; padding: 0 20px; font-size: 14px; }
+  .dots { left: 20px; bottom: 18px; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .scene { --r: 270px; height: 330px; }
   .ring { width: 150px; height: 220px; }
@@ -350,5 +356,6 @@ legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 13
   .foot-grid > div:first-child, .foot-grid > div:last-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-img, .hero-copy { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

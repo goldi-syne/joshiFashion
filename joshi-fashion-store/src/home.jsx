@@ -4,10 +4,11 @@ import { products, cats, discount } from './data';
 import { Grid } from './ui';
 import { Carousel } from './extras';
 
+// [product index, title, subtitle, link, panel colour chosen to match the photo]
 const slides = [
-  [0, 'Festive sarees & lehengas', 'New arrivals for the wedding season', '/new-arrival'],
-  [24, 'Kundan jewellery sets', 'Statement pieces from ₹399', '/shop/jewellery'],
-  [26, 'Watches & accessories', 'Finish every look', '/shop/accessories'],
+  [0, 'Festive sarees & lehengas', 'New arrivals for the wedding season', '/new-arrival', '#F7E1EA'],
+  [24, 'Kundan jewellery sets', 'Statement pieces from ₹399', '/shop/jewellery', '#F4E6D4'],
+  [26, 'Watches & accessories', 'Finish every look', '/shop/accessories', '#ECE6E0'],
 ];
 const by = (c) => products.filter((p) => p.cat === c);
 
@@ -25,21 +26,23 @@ export default function Home() {
     const t = setTimeout(() => setI((i + 1) % slides.length), 5000);
     return () => clearTimeout(t);
   }, [i]);
-  const [n, title, sub, to] = slides[i];
+  const [n, title, sub, to, tint] = slides[i];
   return (
     <>
-      <section className="hero-slide">
-        <div key={i} className="hero-copy">
-          <span className="pill dark">Joshi Fashion</span>
-          <h1>{title}</h1>
-          <p>{sub}</p>
-          <Link className="btn big" to={to}>Shop now →</Link>
-        </div>
-        <img key={n} src={products[n].images[0]} alt="" />
-        <div className="dots">
-          {slides.map((s, k) => <button key={k} aria-label={'Show offer ' + (k + 1)} aria-current={k === i} onClick={() => setI(k)} />)}
-        </div>
-      </section>
+      <div className="hero-wrap">
+        <section className="hero-slide" style={{ background: tint }} aria-roledescription="carousel" aria-label="Offers">
+          <img key={'img-' + n} className="hero-img" src={products[n].images[0]} alt="" />
+          <div key={'copy-' + i} className="hero-copy">
+            <span className="pill dark">Joshi Fashion</span>
+            <h1>{title}</h1>
+            <p>{sub}</p>
+            <Link className="btn big" to={to}>Shop now →</Link>
+          </div>
+          <div className="dots">
+            {slides.map((s, k) => <button key={k} aria-label={'Show offer ' + (k + 1)} aria-current={k === i} onClick={() => setI(k)} />)}
+          </div>
+        </section>
+      </div>
 
       <section className="page tiles">
         {['new', 'women', 'kids', 'jewellery'].map((c) => (
