@@ -2,7 +2,13 @@ import { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, HashRouter, Routes, Route, NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
-import { Store, useStore, Icon } from './ui';
+import '@fontsource/fraunces/600-italic.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+import { Store, useStore, Icon, Logo } from './ui';
 import { Search, Floating } from './extras';
 import Home from './home';
 import { Info, Account, Sale } from './more';
@@ -53,7 +59,7 @@ function App() {
       <header className="site-header">
         <div className="wrap head-row">
           <button className="icon-btn menu" aria-expanded={open} aria-controls="main-nav" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <Icon.close /> : <Icon.menu />}</button>
-          <Link to="/" className="logo" aria-label="Joshi Fashion home"><span className="logo-mark">J</span><span>Joshi<b>Fashion</b></span></Link>
+          <Link to="/" className="logo" aria-label="Joshi Fashion home"><Logo /></Link>
           <nav id="main-nav" className={'main-nav' + (open ? ' open' : '')} aria-label="Main">
             {NAV.map(([to, t]) => <NavLink key={to} to={to}>{t}</NavLink>)}
           </nav>
@@ -94,7 +100,7 @@ function App() {
       <footer className="site-footer">
         <div className="wrap foot-grid">
           <div>
-            <p className="logo light"><span>Joshi<b>Fashion</b></span></p>
+            <p className="foot-logo"><Logo light size={44} /><span className="sr">Joshi Fashion</span></p>
             <p>Trendy, affordable ethnic wear and accessories for women who love to express their style.</p>
             <p className="socials">{SOCIAL.map(([t, h]) => <a key={t} href={h} target="_blank" rel="noreferrer">{t}</a>)}</p>
           </div>

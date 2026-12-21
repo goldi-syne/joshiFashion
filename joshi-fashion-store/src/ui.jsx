@@ -36,6 +36,18 @@ export function Price({ p, big }) {
   );
 }
 
+/* ---------- brand logo: "joshi" signature wordmark ---------- */
+// The i is a dotless ı with a pink diamond as its dot. Everything is sized in em,
+// so set font-size (or the size prop) to scale the whole logo.
+export function Logo({ light, compact, size }) {
+  return (
+    <span className={'brand' + (light ? ' light' : '') + (compact ? ' compact' : '')} style={size ? { fontSize: size } : undefined} aria-hidden="true">
+      <span className="brand-word">josh<span className="brand-i">ı<i /></span></span>
+      {!compact && <span className="brand-sub">FASHION</span>}
+    </span>
+  );
+}
+
 /* ---------- icons (inline stroke SVG) ---------- */
 const I = ({ d, fill = 'none', size = 22, children }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
