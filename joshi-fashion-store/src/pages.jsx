@@ -34,7 +34,7 @@ function Banners() {
   return (
     <section className="banners">
       <Link to="/new-arrival" className="banner-main">
-        <img src={products[0].images[0]} alt="" />
+        <span className="banner-media"><img className="media-bg" src={products[0].images[0]} alt="" aria-hidden="true" /><img className="media-img" src={products[0].images[0]} alt="" /></span>
         <div>
           <span className="pill dark">Just dropped</span>
           <h1>Stylish &amp; Trendy New Arrivals</h1>
@@ -43,11 +43,11 @@ function Banners() {
         </div>
       </Link>
       <Link to="/new-arrival?type=saree" className="banner-side gold">
-        <img src={products[12].images[0]} alt="" />
+        <span className="banner-media"><img className="media-bg" src={products[12].images[0]} alt="" aria-hidden="true" /><img className="media-img" src={products[12].images[0]} alt="" /></span>
         <div><small>SAREES</small><strong>From ₹599</strong></div>
       </Link>
       <Link to="/new-arrival?type=lehenga" className="banner-side blue">
-        <img src={products[6].images[0]} alt="" />
+        <span className="banner-media"><img className="media-bg" src={products[6].images[0]} alt="" aria-hidden="true" /><img className="media-img" src={products[6].images[0]} alt="" /></span>
         <div><small>LEHENGA CHOLI</small><strong>Festive picks</strong></div>
       </Link>
     </section>
