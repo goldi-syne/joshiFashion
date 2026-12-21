@@ -12,6 +12,24 @@ const slides = [
 ];
 const by = (c) => products.filter((p) => p.cat === c);
 
+// Category tiles on the home page. Each shows up to 4 photos; a category with
+// fewer products also uses their extra photos, and Women's Wear also draws
+// from women's new arrivals, so every tile looks full.
+const TILES = [
+  { cat: 'new', title: cats.new, to: '/new-arrival' },
+  { cat: 'women', title: cats.women, to: '/shop/women' },
+  { cat: 'kids', title: cats.kids, to: '/shop/kids' },
+  { cat: 'jewellery', title: cats.jewellery, to: '/shop/jewellery' },
+];
+function tilePics(cat) {
+  let pool = by(cat);
+  if (cat === 'women') pool = [...pool, ...products.filter((p) => p.cat === 'new' && ['lehenga', 'anarkali', 'kurta'].includes(p.type)).reverse()];
+  if (cat === 'new') pool = pool.filter((p) => ['saree', 'lehenga', 'anarkali', 'kurta'].includes(p.type));
+  const firsts = pool.map((p) => p.images[0]);
+  const extras = pool.flatMap((p) => p.images.slice(1));
+  return [...new Set([...firsts, ...extras])].slice(0, 4);
+}
+
 const Row = ({ title, list, to }) => (
   <section className="page">
     <div className="row-head"><h2>{title}</h2>{to && <Link to={to} className="link">View all →</Link>}</div>
@@ -45,12 +63,17 @@ export default function Home() {
       </div>
 
       <section className="page tiles">
-        {['new', 'women', 'kids', 'jewellery'].map((c) => (
-          <Link key={c} to={c === 'new' ? '/new-arrival' : '/shop/' + c} className="tile">
-            <div>{by(c).slice(0, 4).map((p) => <img key={p.slug} src={p.images[0]} alt="" loading="lazy" />)}</div>
-            <strong>{cats[c]}</strong><span>Shop now →</span>
-          </Link>
-        ))}
+        {TILES.map(({ cat, title, to }) => {
+          const pics = tilePics(cat);
+          return (
+            <Link key={cat} to={to} className="tile">
+              <div className={'tile-pics n' + pics.length}>
+                {pics.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
+              </div>
+              <strong>{title}</strong><span>Shop now →</span>
+            </Link>
+          );
+        })}
       </section>
 
       <Row title="New arrivals" list={by('new').slice(0, 10)} to="/new-arrival" />

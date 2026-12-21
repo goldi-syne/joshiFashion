@@ -182,8 +182,12 @@ legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 13
 .dots button[aria-current='true'] { width: 26px; background: var(--brand); }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tile { background: var(--bg-3); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-.tile > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
-.tile img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 8px; background: var(--bg-2); }
+.tile-pics { display: grid; gap: 6px; aspect-ratio: 1; overflow: hidden; margin-bottom: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.tile-pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center top; border-radius: 8px; background: var(--bg-2); transition: transform .4s; }
+.tile:hover .tile-pics img { transform: scale(1.02); }
+.tile-pics.n1 { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.tile-pics.n2 { grid-template-rows: minmax(0, 1fr); }
+.tile-pics.n3 img:first-child { grid-row: span 2; }
 .tile strong { font-size: 16px; }
 .tile span { font-size: 13px; color: var(--brand); font-weight: 700; }
 .show { background: var(--ink); color: #fff; overflow: hidden; padding: 48px 40px; margin: 24px 0; }
